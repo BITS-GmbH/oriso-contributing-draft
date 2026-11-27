@@ -26,8 +26,8 @@ The short version:
 - **Issues** in the repository where the problem shows. A change that spans repositories gets one
   parent issue there, and every pull request in every repository links it.
 - **Project board** "ORISO Roadmap": the single place for status, priority and release.
-- **Architecture decisions** (ADRs) in [ORISO-Docs](https://github.com/OpenResilienceInitiative/ORISO-Docs).
-  New extension points, new services or changes to shared contracts need an ADR before the code.
+- **Architecture decisions** (ADRs) in [ORISO-Docs](https://github.com/OpenResilienceInitiative/ORISO-Docs/tree/dev/oriso-platform/decisions).
+  See [Does my change need an ADR?](#does-my-change-need-an-adr)
 - **Branches**: `dev` is the integration branch, `main` is the release. Pull requests target `dev`.
 
 ## Board statuses
@@ -70,13 +70,51 @@ Triage and review then run in parallel, and the core team can still ask for chan
 Small means all of the following:
 
 - a bug fix or a minor improvement of existing behaviour,
-- no new interface, no new service and no change to a shared contract (no ADR needed),
+- no ADR needed (see [Does my change need an ADR?](#does-my-change-need-an-adr)),
 - reviewable in one pull request.
 
 Anything bigger follows [Proposing a feature](#proposing-a-feature). Anyone may fix a bug, also one
 they did not cause; check the issue first so that two people do not fix the same thing.
 
 ![Small features and fixes: find or create the issue, check whether someone is assigned, claim it; small changes go straight to a pull request after own QA, larger ones to triage first](docs/contributing/bug-flow.svg)
+
+## Does my change need an ADR?
+
+An architecture decision record (ADR) captures a decision that is hard to reverse or that others
+will build on. Decide this in the issue, before the code: an ADR found necessary in review means
+reworking the pull request.
+
+**Write an ADR, or amend an existing one, if your change does any of the following:**
+
+| The change | Examples |
+| --- | --- |
+| Contradicts or changes what an existing ADR decided | amendments to ADR-014 and ADR-020 |
+| Adds a service, an extension point, or a contract that other services, clients or third parties rely on (APIs between services, events, manifests, templates) | ADR-034 add-ons, ADR-026 e-mail branding |
+| Changes roles, permissions, or who may see which data | ADR-008 supervision, ADR-035 statistics reader |
+| Touches privacy, security, consent or legal texts | ADR-019 media scanning, ADR-022 consent gates |
+| Introduces a persisted concept other parts depend on, or a data change that cannot be rolled back | ADR-006 conversation type, ADR-038 user IDs |
+| Adopts or removes a framework, library or external system the platform commits to | ADR-004 Matrix SDK, ADR-032 FullCalendar instead of cal.com |
+| Makes behaviour differ per Träger, or adds a platform-wide switch or default | ADR-010 appearance allowlist, ADR-014 one topic per agency |
+
+**No ADR is needed for:**
+
+- bug fixes that restore the intended behaviour,
+- UI changes within existing patterns and the design system,
+- refactoring, tests, documentation and dependency updates that add no new framework,
+- new fields or endpoints inside one service that follow its existing contracts and permissions,
+- implementing what an accepted ADR already decided.
+
+**Not sure?** Ask in the issue ("Does this need an ADR?"). The product owners decide during triage.
+
+**How to write one:**
+
+1. Use the next free number in `oriso-platform/decisions/` in ORISO-Docs, or add an amendment to the
+   existing ADR when you change it.
+2. Start with the header: status *Proposed*, date, decision owner, related ADRs and the issue.
+3. Write the sections *In plain words*, *Context*, *Decision* and *Consequences*; add *Considered
+   options* when there were real alternatives. Recent ADRs such as ADR-035 are good templates.
+4. Open the pull request in ORISO-Docs and link it from the issue. Implementation pull requests
+   reference the ADR. The product owners accept it.
 
 ## Issues
 
